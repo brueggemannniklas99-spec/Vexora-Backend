@@ -1,0 +1,14 @@
+{
+  "regions": ["EU", "NAE", "NAW", "ASIA", "OCE", "BR", "ME"],
+  "gameModes": {
+    "solo": { "teamSize": 1, "minPlayers": 1, "maxPlayers": 100, "startAfterSeconds": 30 },
+    "duos": { "teamSize": 2, "minPlayers": 2, "maxPlayers": 100, "startAfterSeconds": 30 },
+    "squads": { "teamSize": 4, "minPlayers": 4, "maxPlayers": 100, "startAfterSeconds": 30 }
+  },
+  "queueTimeoutSeconds": 600,
+  "disconnectGraceSeconds": 30,
+  "serverWaitSeconds": 120,
+  "serverStartTimeoutSeconds": 180,
+  "maxMatchMinutes": 120,
+  "tickSeconds": 2
+}

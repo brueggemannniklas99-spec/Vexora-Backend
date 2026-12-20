@@ -8,6 +8,9 @@ const { runMigrations } = require('./src/db/migrate');
 const { ensureAdmin } = require('./src/services/adminBootstrap');
 const catalogService = require('./src/services/catalogService');
 const shopService = require('./src/services/shopService');
+const matchmaker = require('./src/services/matchmaker');
+const matchmakingConfig = require('./src/services/matchmakingConfig');
+const { attachWebSocket } = require('./src/ws');
 const { createApp } = require('./src/app');
 
 async function main() {
@@ -34,10 +37,14 @@ async function main() {
     logger.error(`Shop data could not be loaded: ${err.message}`);
   }
 
+  // Fail fast with a clear message if data/matchmaking.json is broken.
+  matchmakingConfig.get();
+
   const app = createApp();
   const httpServer = http.createServer(app);
 
-  // WebSocket server and background workers (heartbeat monitor, matchmaker) attach here in later steps.
+  const websocket = attachWebSocket(httpServer);
+  matchmaker.start();
 
   // Check once a minute whether the shop rotation period has ended.
   const rotationTimer = setInterval(() => {
@@ -62,6 +69,9 @@ async function main() {
       process.exit(1);
     }, 10000);
     forceExit.unref();
+
+    matchmaker.stop();
+    websocket.close();
 
     httpServer.close(async () => {
       try {
