@@ -26,6 +26,8 @@ const schema = z.object({
   GAMESERVER_REGISTRATION_KEY: z.string().min(8, 'GAMESERVER_REGISTRATION_KEY must be at least 8 characters'),
 
   STARTING_VBUCKS: z.coerce.number().int().min(0).default(0),
+
+  ADMIN_USERNAME: z.string().trim().optional(),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -57,4 +59,5 @@ module.exports = Object.freeze({
     registrationKey: env.GAMESERVER_REGISTRATION_KEY,
   },
   economy: { startingVbucks: env.STARTING_VBUCKS },
+  admin: { username: env.ADMIN_USERNAME || '' },
 });

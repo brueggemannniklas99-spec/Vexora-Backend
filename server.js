@@ -5,6 +5,7 @@ const config = require('./src/config');
 const logger = require('./src/utils/logger');
 const db = require('./src/db/pool');
 const { runMigrations } = require('./src/db/migrate');
+const { ensureAdmin } = require('./src/services/adminBootstrap');
 const { createApp } = require('./src/app');
 
 async function main() {
@@ -14,6 +15,12 @@ async function main() {
 
   if (config.db.autoMigrate) {
     await runMigrations();
+  }
+
+  try {
+    await ensureAdmin();
+  } catch (err) {
+    logger.error('Admin bootstrap failed (continuing):', err.message);
   }
 
   const app = createApp();
