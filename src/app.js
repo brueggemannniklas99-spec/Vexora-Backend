@@ -44,9 +44,11 @@ function createApp() {
 
   app.use('/api/auth', require('./routes/auth'));
   app.use('/api/profile', require('./routes/profile'));
+  app.use('/api/shop', require('./routes/shop'));
+  app.use('/api', require('./routes/catalog'));
+  app.use('/api/admin', require('./routes/admin'));
   // Mounted in the next steps:
-  //   app.use('/api/shop', ...);  app.use('/api/matchmaking', ...);
-  //   app.use('/api/gameservers', ...);  app.use('/api/admin', ...);
+  //   app.use('/api/matchmaking', ...);  app.use('/api/gameservers', ...);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

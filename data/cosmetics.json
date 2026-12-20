@@ -1,0 +1,112 @@
+{
+  "cosmetics": [
+    {
+      "id": "CID_TEST_001_Athena_Commando_M",
+      "type": "outfit",
+      "name": "Test Outfit One",
+      "description": "Example outfit. Replace with your own cosmetics.",
+      "rarity": "rare",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "CID_TEST_002_Athena_Commando_F",
+      "type": "outfit",
+      "name": "Test Outfit Two",
+      "description": "Example outfit.",
+      "rarity": "epic",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "CID_TEST_003_Athena_Commando_M",
+      "type": "outfit",
+      "name": "Test Outfit Three",
+      "description": "Example outfit.",
+      "rarity": "uncommon",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "BID_TEST_001_Backpack",
+      "type": "backpack",
+      "name": "Test Back Bling One",
+      "description": "Example back bling.",
+      "rarity": "rare",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "BID_TEST_002_Backpack",
+      "type": "backpack",
+      "name": "Test Back Bling Two",
+      "description": "Example back bling.",
+      "rarity": "uncommon",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "Pickaxe_ID_TEST_001",
+      "type": "pickaxe",
+      "name": "Test Pickaxe One",
+      "description": "Example pickaxe.",
+      "rarity": "uncommon",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "Pickaxe_ID_TEST_002",
+      "type": "pickaxe",
+      "name": "Test Pickaxe Two",
+      "description": "Example pickaxe.",
+      "rarity": "rare",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "EID_TEST_001",
+      "type": "emote",
+      "name": "Test Emote One",
+      "description": "Example emote.",
+      "rarity": "uncommon",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "EID_TEST_002",
+      "type": "emote",
+      "name": "Test Emote Two",
+      "description": "Example emote.",
+      "rarity": "rare",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "Glider_ID_TEST_001",
+      "type": "glider",
+      "name": "Test Glider One",
+      "description": "Example glider.",
+      "rarity": "rare",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "Glider_ID_TEST_002",
+      "type": "glider",
+      "name": "Test Glider Two",
+      "description": "Example glider.",
+      "rarity": "epic",
+      "image": "",
+      "metadata": {}
+    },
+    {
+      "id": "Wrap_TEST_001",
+      "type": "wrap",
+      "name": "Test Wrap One",
+      "description": "Example wrap.",
+      "rarity": "uncommon",
+      "image": "",
+      "metadata": {}
+    }
+  ]
+}

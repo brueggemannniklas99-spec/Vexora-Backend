@@ -6,6 +6,8 @@ const logger = require('./src/utils/logger');
 const db = require('./src/db/pool');
 const { runMigrations } = require('./src/db/migrate');
 const { ensureAdmin } = require('./src/services/adminBootstrap');
+const catalogService = require('./src/services/catalogService');
+const shopService = require('./src/services/shopService');
 const { createApp } = require('./src/app');
 
 async function main() {
@@ -23,10 +25,25 @@ async function main() {
     logger.error('Admin bootstrap failed (continuing):', err.message);
   }
 
+  // Load data/cosmetics.json + data/shop.json into the database and pick the current shop.
+  // A broken data file is logged clearly but does not stop the server from starting.
+  try {
+    await catalogService.syncFromFiles();
+    await shopService.applyRotation();
+  } catch (err) {
+    logger.error(`Shop data could not be loaded: ${err.message}`);
+  }
+
   const app = createApp();
   const httpServer = http.createServer(app);
 
   // WebSocket server and background workers (heartbeat monitor, matchmaker) attach here in later steps.
+
+  // Check once a minute whether the shop rotation period has ended.
+  const rotationTimer = setInterval(() => {
+    shopService.applyRotation().catch((err) => logger.error('Shop rotation failed:', err.message));
+  }, 60 * 1000);
+  rotationTimer.unref();
 
   await new Promise((resolve, reject) => {
     httpServer.once('error', reject);

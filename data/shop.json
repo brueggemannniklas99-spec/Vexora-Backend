@@ -1,0 +1,28 @@
+{
+  "rotation": {
+    "intervalHours": 24,
+    "dailyCount": 4,
+    "featuredCount": 2
+  },
+  "daily": [
+    { "offerId": "daily-pickaxe-1", "price": 500, "items": ["Pickaxe_ID_TEST_001"] },
+    { "offerId": "daily-pickaxe-2", "price": 800, "items": ["Pickaxe_ID_TEST_002"] },
+    { "offerId": "daily-emote-1", "price": 200, "items": ["EID_TEST_001"] },
+    { "offerId": "daily-emote-2", "price": 500, "items": ["EID_TEST_002"] },
+    { "offerId": "daily-backbling-1", "price": 500, "items": ["BID_TEST_001_Backpack"] },
+    { "offerId": "daily-backbling-2", "price": 300, "items": ["BID_TEST_002_Backpack"] },
+    { "offerId": "daily-wrap-1", "price": 300, "items": ["Wrap_TEST_001"] }
+  ],
+  "featured": [
+    { "offerId": "featured-outfit-1", "price": 1500, "items": ["CID_TEST_001_Athena_Commando_M"] },
+    { "offerId": "featured-outfit-2", "price": 1200, "items": ["CID_TEST_002_Athena_Commando_F"] },
+    { "offerId": "featured-outfit-3", "price": 800, "items": ["CID_TEST_003_Athena_Commando_M"] },
+    { "offerId": "featured-glider-1", "price": 1200, "items": ["Glider_ID_TEST_001"] },
+    {
+      "offerId": "featured-bundle-1",
+      "name": "Test Starter Bundle",
+      "price": 2000,
+      "items": ["CID_TEST_002_Athena_Commando_F", "BID_TEST_002_Backpack", "Glider_ID_TEST_002"]
+    }
+  ]
+}

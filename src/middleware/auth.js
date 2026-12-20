@@ -49,6 +49,13 @@ async function authenticate(req, res, next) {
   }
 }
 
+// Like authenticate, but requests without any Authorization header are allowed through (req.user stays unset).
+// A header that is present but invalid is still rejected.
+function optionalAuthenticate(req, res, next) {
+  if (!req.headers.authorization) return next();
+  return authenticate(req, res, next);
+}
+
 // Use after authenticate: requireRole('admin') or requireRole('admin', 'moderator').
 function requireRole(...roles) {
   return (req, res, next) => {
@@ -58,4 +65,4 @@ function requireRole(...roles) {
   };
 }
 
-module.exports = { authenticate, requireRole, requireAdmin: requireRole('admin') };
+module.exports = { authenticate, optionalAuthenticate, requireRole, requireAdmin: requireRole('admin') };
