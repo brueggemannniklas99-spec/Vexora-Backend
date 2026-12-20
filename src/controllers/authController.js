@@ -1,3 +1,4 @@
+
 'use strict';
 
 const { z } = require('zod');
@@ -10,20 +11,26 @@ const registerSchema = z.object({
     .trim()
     .min(3)
     .max(20)
-    .regex(/^[A-Za-z0-9_-]+$/, 'Only letters, numbers, "_" and "-" are allowed'),
+    .regex(/^[A-Za-z0-9_-]+$/),
   email: z.string().trim().email().max(254),
-  // bcrypt only uses the first 72 bytes, so longer passwords are rejected instead of silently truncated.
   password: z
     .string()
     .min(8)
-    .refine((v) => Buffer.byteLength(v, 'utf8') <= 72, 'Password must be at most 72 bytes'),
+    .refine(
+      (v) => Buffer.byteLength(v, 'utf8') <= 72,
+      'Password must be at most 72 bytes'
+    ),
   displayName: z.string().trim().min(3).max(24).optional(),
 });
 
 const loginSchema = z.object({
-  identifier: z.string().trim().min(1).max(254),
+  identifier: z.string().trim().min(1).max(254).optional(),
+  email: z.string().trim().min(1).max(254).optional(),
   password: z.string().min(1).max(200),
-});
+}).refine(
+  (data) => Boolean(data.identifier || data.email),
+  { message: 'Email or username is required' }
+);
 
 async function register(req, res) {
   const input = registerSchema.parse(req.body);
@@ -33,13 +40,20 @@ async function register(req, res) {
 
 async function login(req, res) {
   const input = loginSchema.parse(req.body);
-  const { user, token } = await authService.login(input);
+
+  const { user, token } = await authService.login({
+    identifier: input.identifier || input.email,
+    password: input.password,
+  });
+
   res.json({ user, token });
 }
 
 async function logout(req, res) {
   await authService.logout(req.user.id);
-  res.json({ message: 'Logged out. All previous tokens for this account are now invalid.' });
+  res.json({
+    message: 'Logged out. All previous tokens for this account are now invalid.'
+  });
 }
 
 async function me(req, res) {
