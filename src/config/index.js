@@ -15,7 +15,7 @@ const schema = z.object({
 
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   DATABASE_SSL: boolean.default('false'),
-  AUTO_MIGRATE: boolean.default('true'),
+  AUTO_MIGRATE: boolean.default('false'),
 
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('12h'),

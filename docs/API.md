@@ -15,6 +15,19 @@ States: `idle`, `queued`, `waiting_for_players`, `matchmaking` (waiting for a ga
 Parties: `POST /api/parties` (create), `POST /api/parties/:partyId/join`, `GET /api/parties/me`,
 `POST /api/parties/kick` `{"accountId":"..."}`, `POST /api/parties/leave`. Only the leader can queue; the party id is the invite code.
 
+## Profile and locker
+`GET /api/profile` returns the profile, wallet and current loadout. Update the display name with
+`PATCH /api/profile` and `{"displayName":"Name"}`. Equip or clear one owned cosmetic using
+`PATCH /api/profile/loadout` and `{"slot":"character","cosmeticId":"CID_..."}`. Supported slots are
+`character`, `backpack`, `pickaxe`, `glider`, `wrap` and `emote`; send `cosmeticId: null` to clear a slot.
+Emotes use an optional zero-based `index` from 0 to 5, for example
+`{"slot":"emote","index":0,"cosmeticId":"EID_..."}`.
+Change the account password with `POST /api/auth/password` and
+`{"currentPassword":"...","newPassword":"..."}`. The response includes a new JWT; all older tokens are revoked.
+
+`GET /api/inventory` lists the locker. Update locker flags with
+`PATCH /api/inventory/:cosmeticId` and either `{"favorite":true}` or `{"seen":true}`.
+
 ## Game server flow (dedicated server -> backend)
 All routes except `register` use `Authorization: Bearer <serverToken>`.
 

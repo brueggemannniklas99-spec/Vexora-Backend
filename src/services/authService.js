@@ -102,4 +102,25 @@ async function logout(userId) {
   await db.query('UPDATE users SET token_version = token_version + 1 WHERE id = $1', [userId]);
 }
 
-module.exports = { register, login, logout, signToken, publicUser };
+async function changePassword(userId, currentPassword, newPassword) {
+  return db.withTransaction(async (client) => {
+    const { rows } = await client.query(
+      'SELECT id, account_id, username, email, role, password_hash, token_version FROM users WHERE id = $1 FOR UPDATE',
+      [userId]
+    );
+    const user = rows[0];
+    if (!user) throw unauthorized('Account no longer exists');
+    if (!(await bcrypt.compare(currentPassword, user.password_hash))) {
+      throw unauthorized('Current password is incorrect');
+    }
+    const passwordHash = await bcrypt.hash(newPassword, config.auth.bcryptRounds);
+    const updated = (await client.query(
+      `UPDATE users SET password_hash = $2, token_version = token_version + 1
+        WHERE id = $1 RETURNING id, account_id, username, email, role, token_version, created_at`,
+      [userId, passwordHash]
+    )).rows[0];
+    return { user: publicUser(updated), token: signToken(updated) };
+  });
+}
+
+module.exports = { register, login, logout, changePassword, signToken, publicUser };

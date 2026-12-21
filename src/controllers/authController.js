@@ -31,6 +31,13 @@ const loginSchema = z.object({
   (data) => Boolean(data.identifier || data.email),
   { message: 'Email or username is required' }
 );
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(8).refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Password must be at most 72 bytes'),
+}).refine((value) => value.currentPassword !== value.newPassword, {
+  path: ['newPassword'],
+  message: 'New password must be different from the current password',
+});
 
 async function register(req, res) {
   const input = registerSchema.parse(req.body);
@@ -60,4 +67,9 @@ async function me(req, res) {
   res.json(await profileService.getProfile(req.user.id));
 }
 
-module.exports = { register, login, logout, me };
+async function changePassword(req, res) {
+  const input = changePasswordSchema.parse(req.body);
+  res.json(await authService.changePassword(req.user.id, input.currentPassword, input.newPassword));
+}
+
+module.exports = { register, login, logout, me, changePassword };

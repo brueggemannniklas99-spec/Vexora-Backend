@@ -10,5 +10,6 @@ const router = express.Router();
 router.use(authenticate);
 router.get('/', asyncHandler(controller.getProfile));
 router.patch('/', asyncHandler(controller.updateDisplayName));
+router.patch('/loadout', asyncHandler(controller.setLoadoutItem));
 
 module.exports = router;

@@ -35,6 +35,18 @@ const finishSchema = z.object({
     )
     .max(200)
     .default([]),
+}).superRefine((value, ctx) => {
+  const accountIds = new Set();
+  value.results.forEach((result, index) => {
+    if (accountIds.has(result.accountId)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['results', index, 'accountId'],
+        message: 'Each accountId may appear only once',
+      });
+    }
+    accountIds.add(result.accountId);
+  });
 });
 
 async function register(req, res) {

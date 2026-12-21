@@ -19,6 +19,8 @@ const cosmeticsQuerySchema = pageSchema.extend({
 });
 
 const inventoryQuerySchema = z.object({ type: z.enum(COSMETIC_TYPES).optional() });
+const inventoryPatchSchema = z.object({ favorite: z.boolean().optional(), seen: z.boolean().optional() })
+  .refine((value) => Object.keys(value).length > 0, 'Provide favorite and/or seen');
 
 async function getShop(req, res) {
   res.json(await shopService.getShop(req.user ? req.user.id : null));
@@ -44,4 +46,9 @@ async function inventory(req, res) {
   res.json({ items: await inventoryService.listInventory(req.user.id, { type }) });
 }
 
-module.exports = { getShop, purchase, purchaseHistory, listCosmetics, inventory };
+async function updateInventoryItem(req, res) {
+  const cosmeticId = z.string().min(1).max(120).parse(req.params.cosmeticId);
+  res.json(await inventoryService.updateInventoryItem(req.user.id, cosmeticId, inventoryPatchSchema.parse(req.body)));
+}
+
+module.exports = { getShop, purchase, purchaseHistory, listCosmetics, inventory, updateInventoryItem };

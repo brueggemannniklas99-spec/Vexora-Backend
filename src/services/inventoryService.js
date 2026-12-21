@@ -51,4 +51,27 @@ async function grantCosmetic(userId, cosmeticId) {
   return { cosmeticId, name: cosmetic.rows[0].name, granted: true };
 }
 
-module.exports = { listInventory, grantCosmetic };
+async function updateInventoryItem(userId, cosmeticId, patch) {
+  const sets = [];
+  const params = [userId, cosmeticId];
+  if (patch.favorite !== undefined) {
+    params.push(patch.favorite);
+    sets.push(`favorite = $${params.length}`);
+  }
+  if (patch.seen !== undefined) {
+    params.push(patch.seen);
+    sets.push(`seen = $${params.length}`);
+  }
+  if (sets.length === 0) throw badRequest('Provide favorite and/or seen');
+
+  const { rows } = await db.query(
+    `UPDATE player_inventories SET ${sets.join(', ')}
+      WHERE user_id = $1 AND cosmetic_id = $2
+      RETURNING cosmetic_id, favorite, seen`,
+    params
+  );
+  if (!rows[0]) throw notFound('Inventory item not found');
+  return { cosmeticId: rows[0].cosmetic_id, favorite: rows[0].favorite, seen: rows[0].seen };
+}
+
+module.exports = { listInventory, grantCosmetic, updateInventoryItem };

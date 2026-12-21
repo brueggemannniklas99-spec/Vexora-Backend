@@ -20,6 +20,7 @@ const credentialLimiter = rateLimit({
 router.post('/register', credentialLimiter, asyncHandler(controller.register));
 router.post('/login', credentialLimiter, asyncHandler(controller.login));
 router.post('/logout', authenticate, asyncHandler(controller.logout));
+router.post('/password', authenticate, asyncHandler(controller.changePassword));
 router.get('/me', authenticate, asyncHandler(controller.me));
 
 module.exports = router;

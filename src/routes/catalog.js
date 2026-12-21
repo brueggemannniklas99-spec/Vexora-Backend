@@ -11,5 +11,6 @@ const router = express.Router();
 router.get('/cosmetics', asyncHandler(controller.listCosmetics));
 // The logged-in player's owned cosmetics: GET /api/inventory?type=pickaxe
 router.get('/inventory', authenticate, asyncHandler(controller.inventory));
+router.patch('/inventory/:cosmeticId', authenticate, asyncHandler(controller.updateInventoryItem));
 
 module.exports = router;
